@@ -1,0 +1,29 @@
+---
+title: "R Notebook"
+output: html_document
+---
+
+
+```{r}
+plot(cars)
+```
+
+```{r}
+summary(iris)
+```
+```{r}
+library(ggplot2)
+qplot(Sepal.Length, Petal.Length, data = iris, color = Species, 
+      size = Petal.Width)
+```
+
+
+2 + 2 = `r 2 + 2` **光标定位到代码行，ctrl + enter，可小窗口查看结果**
+
+```{r setup}
+knitr::read_chunk("example R1.R")
+```
+
+```{r chunk}
+```
+

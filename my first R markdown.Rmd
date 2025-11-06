@@ -1,0 +1,87 @@
+---
+title: "My first R Markdown document"
+author: "zhiwen hu"
+date: "2025-04-18"
+output:
+  html_document:
+    df_print: paged
+---
+
+```{r}
+library(datetime)
+Sys.Date()
+```
+
+### 对全局的代码块进行设置
+
+`include = FALSE`意思是本段代码最终不显示
+
+```{r setup, include=FALSE}
+library(knitr)
+knitr::opts_chunk$set(
+	echo = TRUE,
+	fig.show = "hold",
+	message = FALSE,
+	warning = FALSE,
+	results = "markup"
+)
+ # 隐藏 message 信息
+```
+
+```{r echo=TRUE}
+a <- c("Hello RStudio!")
+print(a)
+```
+
+```{r cars, echo=TRUE}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=TRUE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+this is a foot note[^1]
+
+[^1]: you and me
+
+> this is a quote:\
+> All grown-ups were once children, although few of them remember it.
+
+I know what $y = x^2$ means.
+
+this is equation: $$a^2 + b^2 = c^2$$
+
+**下面根据半径计算圆的面积：**
+
+```{r}
+x = 5
+```
+
+For a circle with the radius `r x`, its area is `r pi * x^2`.
+
+创建一个表格
+```{r tables-mtcars}
+knitr::kable(iris[1:5], caption = 'A caption')
+```
+
+查看其他R Markdown支持的语言
+```{r}
+names(knitr::knit_engines$get())
+```
+写一个python代码试试看
+```{python}
+print("Hello python!")
+```
+加入系统python解释器的路径
+```{python, engine.path = 'C:/Users/hzw/AppData/Local/Programs/Python/Python313'}
+import sys
+print(sys.version)
+```
+

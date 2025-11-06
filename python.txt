@@ -1,0 +1,2 @@
+python解释器的路径
+C:\Users\hzw\AppData\Local\Programs\Python\Python313
